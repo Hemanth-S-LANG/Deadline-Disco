@@ -1,0 +1,135 @@
+export const REGIONS = [
+  "All places",
+  "Europe",
+  "Asia",
+  "Africa",
+  "South America",
+];
+
+export const DESTINATIONS = [
+  {
+    id: "amalfi",
+    type: "destination",
+    name: "Amalfi Coast",
+    country: "Italy",
+    region: "Europe",
+    description: "Sun-drenched villages and hidden coves",
+    price: 1290,
+    rating: "4.96",
+    reviews: 248,
+    days: 6,
+    image: "/images/amalfi-coast.jpg",
+    badge: "Most loved",
+  },
+  {
+    id: "bali",
+    type: "destination",
+    name: "Ubud, Bali",
+    country: "Indonesia",
+    region: "Asia",
+    description: "A slower rhythm in the heart of the jungle",
+    price: 980,
+    rating: "4.91",
+    reviews: 186,
+    days: 8,
+    image: "/images/ubud-bali.jpg",
+    badge: "Culture & calm",
+  },
+  {
+    id: "kyoto",
+    type: "destination",
+    name: "Kyoto",
+    country: "Japan",
+    region: "Asia",
+    description: "Quiet lanes, tea houses, and timeless temples",
+    price: 1540,
+    rating: "4.98",
+    reviews: 321,
+    days: 7,
+    image: "/images/kyoto.jpg",
+    badge: "Seasonal pick",
+  },
+  {
+    id: "marrakech",
+    type: "destination",
+    name: "Marrakech",
+    country: "Morocco",
+    region: "Africa",
+    description: "Lantern-lit riads and the colors of the medina",
+    price: 870,
+    rating: "4.89",
+    reviews: 154,
+    days: 5,
+    image: "/images/marrakech.jpg",
+    badge: "New journey",
+  },
+  {
+    id: "patagonia",
+    type: "destination",
+    name: "Patagonia",
+    country: "Argentina",
+    region: "South America",
+    description: "Big skies and trails at the edge of the world",
+    price: 2190,
+    rating: "4.97",
+    reviews: 109,
+    days: 9,
+    image: "/images/patagonia.jpg",
+    badge: "For the wild",
+  },
+  {
+    id: "santorini",
+    type: "destination",
+    name: "Santorini",
+    country: "Greece",
+    region: "Europe",
+    description: "Whitewashed mornings above the Aegean",
+    price: 1460,
+    rating: "4.93",
+    reviews: 212,
+    days: 6,
+    image: "/images/santorini.jpg",
+    badge: "Island time",
+  },
+];
+
+export const PACKAGES = [
+  {
+    id: "pkg-slow-escape",
+    type: "package",
+    name: "The Slow Escape",
+    country: "Bali, Indonesia",
+    region: "Asia",
+    detail: "A little less planning, a lot more living.",
+    description: "A little less planning, a lot more living.",
+    image: "/images/package-slow-escape-bali.jpg",
+    tag: "7 nights · Bali",
+    days: 7,
+    price: 1240,
+  },
+  {
+    id: "pkg-coastal-italy",
+    type: "package",
+    name: "Coastal Italy, Your Way",
+    country: "Amalfi & Positano, Italy",
+    region: "Europe",
+    detail: "Salt air, long lunches, and no fixed plans.",
+    description: "Salt air, long lunches, and no fixed plans.",
+    image: "/images/package-coastal-italy.jpg",
+    tag: "6 nights · Italy",
+    days: 6,
+    price: 1680,
+  },
+];
+
+export const TOTAL_REVIEWS = DESTINATIONS.reduce(
+  (sum, item) => sum + item.reviews,
+  0
+);
+
+export const AVERAGE_RATING = (
+  DESTINATIONS.reduce(
+    (sum, item) => sum + Number(item.rating) * item.reviews,
+    0
+  ) / TOTAL_REVIEWS
+).toFixed(2);
